@@ -1,0 +1,17 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: abogad_ai
+    ports:
+      # Host port 5442 avoids clashing with other local Postgres containers (5432 is in use here).
+      - "5442:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Applied in filename order on first start of an empty volume.
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  pgdata:
