@@ -35,7 +35,7 @@ docker compose up -d db                    # PostgreSQL 17 + pgvector, host port
 
 cd backend
 uv sync --extra embed --extra llm          # bge-m3 (PyTorch) and Gemini client
-uv run python -m scripts.ingest_parquet download   # about 830 MB into backend/data/raw/ (cached)
+uv run python -m scripts.ingest_parquet download   # about 790 MB into backend/data/raw/ (cached)
 uv run python -m scripts.ingest_parquet audit      # parser check, exit 1 on CHECK
 uv run python -m scripts.ingest_parquet load       # laws + provisions (re-runnable)
 uv run python -m scripts.ingest_parquet embed      # bge-m3 vectors, about 15 min on a Mac (re-runnable)
@@ -76,7 +76,7 @@ The statutes come from the BetterGov.PH legal library (Hugging Face `bettergovph
 
 Known source gaps:
 
-- The Family Code is not in the seed corpus, so its gaps do not affect the app.
+- The Family Code is not in the seed corpus.
 - Plain-English per-section summaries exist for only the first few sections of each Republic Act. Each Act has a law-level summary.
 
 ## Status
@@ -84,7 +84,7 @@ Known source gaps:
 | Area | State |
 | --- | --- |
 | Phase 1: infrastructure, migrations, ETL (10 seed statutes, audit clean) | Done |
-| Phase 1: embeddings (bge-m3, 1024 dims) | Running or done, see the last run |
+| Phase 1: embeddings (bge-m3, 1024 dims) | Done (3,832 of 3,832 provisions) |
 | Phase 2: laws, provisions, Cmd+K search, hybrid retrieval, chat SSE | Built; chat generation needs `GEMINI_API_KEY` |
 | Phase 2: flashcard endpoints | Built and tested with an empty table |
 | Phase 2: flashcard generation | Written; not run (needs `GEMINI_API_KEY`) |
