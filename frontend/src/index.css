@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+html {
+  /* Larger base text helps readers who are new to dense legal text. */
+  font-size: 17px;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* Statute text: readable line length and a serif-free, high-contrast body. */
+.prose-statute p {
+  max-width: 68ch;
+}
