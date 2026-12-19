@@ -28,7 +28,7 @@ function RootLayout() {
                 </li>
               ))}
             </ul>
-            <kbd className="hidden rounded border border-stone-300 px-1.5 py-0.5 text-xs text-stone-500 md:inline">⌘K</kbd>
+            <CommandSearch />
           </div>
         </nav>
       </header>
@@ -43,7 +43,6 @@ function RootLayout() {
         </p>
       </footer>
 
-      <CommandSearch />
       <CitationDrawer />
     </div>
   );
