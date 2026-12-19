@@ -5,8 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    # Read from the environment and from backend/.env.
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    # Environment variables win, then backend/.env, then the repo-root .env that `make setup` creates.
+    model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
 
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5442/abogad_ai"
 

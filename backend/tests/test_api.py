@@ -42,6 +42,18 @@ async def test_health_does_not_need_database(client: httpx.AsyncClient) -> None:
     assert response.json() == {"status": "ok"}
 
 
+async def test_database_down_returns_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.config import get_settings
+
+    await dispose_engine()
+    monkeypatch.setattr(get_settings(), "database_url", "postgresql+asyncpg://postgres:postgres@127.0.0.1:1/x")
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        response = await c.get("/api/laws")
+    assert response.status_code == 503
+    assert "Database unavailable" in response.json()["detail"]
+
+
 async def test_disclaimer_has_required_wording(client: httpx.AsyncClient) -> None:
     response = await client.get("/api/disclaimer")
     assert response.json()["text"] == DISCLAIMER_TEXT
