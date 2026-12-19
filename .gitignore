@@ -20,3 +20,7 @@ dist/
 
 # Raw law datasets (large, re-downloaded by the ingest script)
 backend/data/raw/
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
