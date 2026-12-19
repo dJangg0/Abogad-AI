@@ -38,7 +38,10 @@ function ChatPage() {
     setInput("");
     setStreaming(true);
 
-    const apiMessages = history.map((m) => ({ role: m.role, content: m.content }));
+    // Failed replies stay in the transcript with empty content; the API rejects empty messages (422).
+    const apiMessages = history
+      .filter((m) => m.content.trim())
+      .map((m) => ({ role: m.role, content: m.content }));
     let current = [...history, { ...assistant }];
     const update = (patch: (m: ChatMessage) => ChatMessage) => {
       current = [...current.slice(0, -1), patch(current[current.length - 1])];
